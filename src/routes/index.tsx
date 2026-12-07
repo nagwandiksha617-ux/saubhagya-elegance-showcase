@@ -37,9 +37,50 @@ export const Route = createFileRoute("/")({
           },
         }),
       },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(collectionsSchema()),
+      },
     ],
   }),
 });
+
+const SITE = "https://saubhagya-elegance-showcase.lovable.app";
+function collectionsSchema() {
+  const items = [
+    { name: "Silk Sarees", desc: "Softly draped pink silks with delicate gold detailing.", img: sareePink.url, cat: "Sarees" },
+    { name: "Embroidered Suits", desc: "Powder-blue three-piece sets with fine thread work.", img: suitBlue.url, cat: "Salwar Suits" },
+    { name: "Festive Sarees", desc: "Rich rust and orange silks for weddings and rituals.", img: sareeOrange.url, cat: "Sarees" },
+    { name: "Anarkali Suits", desc: "Coral floor-length ensembles with intricate embroidery.", img: suitCoral.url, cat: "Anarkali Suits" },
+    { name: "Co-ord Sets", desc: "Contemporary blue co-ords in flowing wide-leg silhouettes.", img: coordBlue.url, cat: "Co-ord Sets" },
+    { name: "Signature Gowns", desc: "Hand-embellished navy couture for red carpet moments.", img: heroAsset.url, cat: "Gowns" },
+  ];
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Mera Saubhagya Signature Collections",
+    url: `${SITE}/#collections`,
+    description: "Premium Indian ethnic wear collections: sarees, suits, Anarkalis, co-ord sets and gowns.",
+    mainEntity: {
+      "@type": "ItemList",
+      name: "Signature Collections",
+      numberOfItems: items.length,
+      itemListElement: items.map((it, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item: {
+          "@type": "Product",
+          name: it.name,
+          description: it.desc,
+          image: `${SITE}${it.img}`,
+          url: `${SITE}/#collections`,
+          category: `Women's Ethnic Wear > ${it.cat}`,
+          brand: { "@type": "Brand", name: "Mera Saubhagya" },
+        },
+      })),
+    },
+  };
+}
 
 const LOGO = logoAsset.url;
 const HERO_IMG = heroAsset.url;

@@ -18,6 +18,26 @@ export const Route = createFileRoute("/")({
       { name: "twitter:image", content: "https://saubhagya-elegance-showcase.lovable.app/og-image.jpg" },
     ],
     links: [{ rel: "canonical", href: "https://saubhagya-elegance-showcase.lovable.app/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org/",
+          "@type": "Person",
+          name: "Harshitaa Sharma",
+          url: "https://merasaubhagya.com",
+          image: "https://saubhagya-elegance-showcase.lovable.app/og-image.jpg",
+          sameAs: ["https://instagram.com/merasaubhagya"],
+          jobTitle: "Founder & Creative Director",
+          worksFor: {
+            "@type": "Organization",
+            name: "Mera Saubhagya",
+            url: "https://saubhagya-elegance-showcase.lovable.app/",
+            logo: "https://saubhagya-elegance-showcase.lovable.app/favicon.png",
+          },
+        }),
+      },
+    ],
   }),
 });
 
